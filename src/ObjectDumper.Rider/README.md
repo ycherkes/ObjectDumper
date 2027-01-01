@@ -1,29 +1,18 @@
 # Object Dumper for JetBrains Rider
 
-[![JetBrains Plugin](https://img.shields.io/jetbrains/plugin/v/30257-object-dumper?label=JetBrains%20Marketplace)](https://plugins.jetbrains.com/plugin/30257-object-dumper)
-[![GitHub](https://img.shields.io/github/stars/ycherkes/ObjectDumper?style=flat-square)](https://github.com/ycherkes/ObjectDumper)
-[![License](https://img.shields.io/github/license/ycherkes/ObjectDumper?style=flat-square)](../../LICENSE.txt)
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/30257-object-dumper?label=JetBrains%20Marketplace&style=for-the-badge)](https://plugins.jetbrains.com/plugin/30257-object-dumper)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/30257-object-dumper?label=Downloads&style=for-the-badge)](https://plugins.jetbrains.com/plugin/30257-object-dumper)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-44bb00?style=for-the-badge)](https://github.com/ycherkes/ObjectDumper/blob/main/LICENSE.txt)
 
-[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://stand-with-ukraine.pp.ua)
-
-## Terms of use[?](https://github.com/Tyrrrz/.github/blob/master/docs/why-so-political.md)
-
-By using this project or its source code, for any purpose and in any shape or form, you grant your **implicit agreement** to all the following statements:
-
-- You **condemn Russia and its military aggression against Ukraine**
-- You **recognize that Russia is an occupant that unlawfully invaded a sovereign state**
-- You **support Ukraine's territorial integrity, including its claims over temporarily occupied territories of Crimea and Donbas**
-- You **reject false narratives perpetuated by Russian state propaganda**
-
-To learn more about the war and how you can help, [click here](https://stand-with-ukraine.pp.ua). Glory to Ukraine! 🇺🇦
-
----
+[![Made in Ukraine](https://img.shields.io/badge/made_in-ukraine-ffd700.png?labelColor=0057b7&style=for-the-badge)](https://stand-with-ukraine.pp.ua)
 
 **Object Dumper** is a JetBrains Rider plugin for exporting live objects from the debugger into reusable **C#**, **Visual Basic**, **JSON**, **XML**, or **YAML** representations.
 
-Instead of manually expanding a large object graph and copying values one by one, pause at a breakpoint, right-click a variable, choose **Dump As**, and send the generated output to a new editor tab, the clipboard, or the debug console.
+Instead of manually expanding a large object graph and copying values one by one, pause at a breakpoint, right-click an expression in the editor or a variable in the **Debug** tool window, choose **Dump As**, and send the generated output to a new editor tab, the clipboard, or the debug console.
 
-This is the [JetBrains Rider version](https://plugins.jetbrains.com/plugin/30257-object-dumper) of [Object Dumper](https://github.com/ycherkes/ObjectDumper), also available for Visual Studio and Visual Studio Code.
+Object Dumper is also available for [Visual Studio](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper) and [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.object-dumper). See the [project page](https://github.com/ycherkes/ObjectDumper#choose-your-ide) for a comparison.
+
+Inspired by [ObjectExporter](https://github.com/OmarElabd/ObjectExporter).
 
 ## Features
 
@@ -85,13 +74,30 @@ Install [Object Dumper from the JetBrains Marketplace](https://plugins.jetbrains
 
 1. Start debugging a .NET application in Rider.
 2. Stop at a breakpoint.
-3. Locate the object or variable in the **Debug** tool window.
+3. Select an expression in the editor, or locate a variable in the **Debug** tool window.
 4. Right-click it and choose **Dump As**.
 5. Select C#, Visual Basic, JSON, XML, or YAML.
 6. Object Dumper serializes the object and writes the result to the configured destination.
 
-![Usage Example Code Window](docs/usage-from-code.png)
-![Usage Example Debug -> Threads And Variables Window](docs/usage-from-watch.png)
+### From the editor
+
+![Dump As in the editor context menu](docs/usage-from-code.png)
+
+### From the Debug tool window
+
+![Dump As in the Threads & Variables context menu](docs/usage-from-watch.png)
+
+### Keyboard shortcuts
+
+Press the first shortcut, then the second key:
+
+| Format | Windows / Linux | macOS |
+|---|---|---|
+| C# | `Ctrl+Shift+D`, `D` | `Cmd+Shift+D`, `D` |
+| JSON | `Ctrl+Shift+D`, `J` | `Cmd+Shift+D`, `J` |
+| Visual Basic | `Ctrl+Shift+D`, `V` | `Cmd+Shift+D`, `V` |
+| XML | `Ctrl+Shift+D`, `X` | `Cmd+Shift+D`, `X` |
+| YAML | `Ctrl+Shift+D`, `Y` | `Cmd+Shift+D`, `Y` |
 
 ## Configuration
 
@@ -118,10 +124,6 @@ The settings are grouped into tabs for:
 
 C# and Visual Basic settings correspond to VarDump options. Rider displays their defaults; refer to the [VarDump documentation](https://github.com/ycherkes/VarDump#readme) for serializer behavior.
 
-## Changelog
-
-See the [project changelog](https://github.com/ycherkes/ObjectDumper/blob/main/CHANGELOG.md) for release details and migration guidance.
-
 ## Requirements
 
 - JetBrains Rider 2023.3 or later
@@ -137,7 +139,7 @@ Supported serializer targets include:
 
 ## Known limitations
 
-- Remote debugging is currently not supported.
+- Remote debugging is not currently supported.
 - Optimized Release builds may expose fewer values or produce debugger evaluation errors.
 - Debugger evaluation is subject to Rider and runtime restrictions.
 - Raw C# string literals and collection expressions require a compatible C# language version in the code that consumes the generated output.
@@ -200,6 +202,16 @@ Object Dumper separates Rider integration from the shared serialization layer:
 
 The Rider package contains serializer assemblies for multiple .NET target frameworks so the plugin can inject a compatible serializer into the debuggee.
 
+## Changelog
+
+See the [project changelog](https://github.com/ycherkes/ObjectDumper/blob/main/CHANGELOG.md) for release details and migration guidance.
+
+## Privacy
+
+**Object Dumper does not collect personal data.**
+
+Debugger interaction and serialization happen locally as part of the Rider debugging session.
+
 ## Powered by
 
 | Library | Purpose | License |
@@ -213,25 +225,20 @@ The Rider package contains serializer assemblies for multiple .NET target framew
 
 Contributions, bug reports, and feature requests are welcome.
 
+- [Star the repository](https://github.com/ycherkes/ObjectDumper)
 - [Open an issue](https://github.com/ycherkes/ObjectDumper/issues/new/choose)
 - [Submit a pull request](https://github.com/ycherkes/ObjectDumper/compare)
-- Star the [Object Dumper repository](https://github.com/ycherkes/ObjectDumper)
-
-## Privacy
-
-**Object Dumper does not collect personal data.**
-
-Debugger interaction and serialization happen locally as part of the Rider debugging session.
+- [Review the Rider plugin](https://plugins.jetbrains.com/plugin/30257-object-dumper)
 
 ## Support the project
 
-If Object Dumper saves you time, you can support its continued development:
+If Object Dumper saves you time, you can support its continued development through:
 
 - [GitHub Sponsors](https://github.com/sponsors/ycherkes)
-- [PayPal](https://www.paypal.com/donate/?business=KXGF7CMW8Y8WJ)
+- [PayPal](https://www.paypal.com/donate/?business=KXGF7CMW8Y8WJ&no_recurring=0&item_name=Help+Object+Dumper+become+better%21)
 
 A big thank you to [Yova Solutions](https://www.yovasolutions.com) for sponsoring this work.
 
 ## License
 
-Object Dumper is licensed under the [MIT License](../../LICENSE.txt).
+Object Dumper is licensed under the [MIT License](https://github.com/ycherkes/ObjectDumper/blob/main/LICENSE.txt).

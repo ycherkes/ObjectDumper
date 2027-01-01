@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-08-20
+
+### Fixed
+- Replaced an internal IntelliJ Platform API call reported by the JetBrains plugin verifier.
+
 ## [0.0.3] - 2026-08-18
 
 ### Changed
@@ -38,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Full debugger API integration pending (current implementation is a foundation)
 - Remote debugging not yet supported
 
-[Unreleased]: https://github.com/ycherkes/ObjectDumper/compare/v0.0.3...HEAD
+[Unreleased]: https://github.com/ycherkes/ObjectDumper/compare/fe3a852...HEAD
+[0.0.4]: https://github.com/ycherkes/ObjectDumper/compare/04d0ac1...fe3a852
 [0.0.3]: https://github.com/ycherkes/ObjectDumper/compare/v0.0.1...v0.0.3
 [0.0.1]: https://github.com/ycherkes/ObjectDumper/releases/tag/v0.0.1

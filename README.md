@@ -1,50 +1,39 @@
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://stand-with-ukraine.pp.ua)
 
-## Terms of use[?](https://github.com/Tyrrrz/.github/blob/master/docs/why-so-political.md)
+<img src="src/ObjectDumper/Resources/PackageIcon.png" alt="Object Dumper icon" width="100" height="100" />
 
-By using this project or its source code, for any purpose and in any shape or form, you grant your **implicit agreement** to all the following statements:
+# Object Dumper
 
-- You **condemn Russia and its military aggression against Ukraine**
-- You **recognize that Russia is an occupant that unlawfully invaded a sovereign state**
-- You **support Ukraine's territorial integrity, including its claims over temporarily occupied territories of Crimea and Donbas**
-- You **reject false narratives perpetuated by Russian state propaganda**
-
-To learn more about the war and how you can help, [click here](https://stand-with-ukraine.pp.ua). Glory to Ukraine! 🇺🇦
-
-<img src="https://yevhencherkes.gallerycdn.vsassets.io/extensions/yevhencherkes/yellowflavorobjectdumper/0.0.0.64/1665328424655/Microsoft.VisualStudio.Services.Icons.Default" width="100" height="100" />
-
-# Object Dumper for Visual Studio
-
-[![VS Marketplace](https://vsmarketplacebadges.dev/version-short/YevhenCherkes.YellowFlavorObjectDumper.svg?label=VS%20Marketplace&style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper)
-[![VS Installs](https://vsmarketplacebadges.dev/installs-short/YevhenCherkes.YellowFlavorObjectDumper.svg?label=VS%20Installs&style=for-the-badge)](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-44bb00?style=for-the-badge)](https://github.com/ycherkes/ObjectDumper/blob/main/LICENSE.txt)
 
-**Object Dumper** is a Visual Studio extension for exporting live .NET objects during debugging into reusable **C#**, **Visual Basic**, **JSON**, **XML**, or **YAML** representations.
+**Object Dumper** exports live .NET objects during debugging into reusable **C#**, **Visual Basic**, **JSON**, **XML**, or **YAML** representations. It is available for **Visual Studio**, **Visual Studio Code**, and **JetBrains Rider**.
 
-Instead of manually expanding a large object graph and copying debugger values one by one, pause at a breakpoint, select an expression in the **Code** or **Immediate** window, choose **Dump As**, and Object Dumper sends the generated result to a new document, the Object Dumper output pane, or the clipboard.
-
-Object Dumper is also available for:
-
-- [Visual Studio Code](src/object-dumper-vscode/README.md)
-- [JetBrains Rider](src/ObjectDumper.Rider/README.md)
+Instead of manually expanding a large object graph and copying debugger values one by one, pause at a breakpoint, pick an expression, and choose **Dump As**.
 
 Inspired by [ObjectExporter](https://github.com/OmarElabd/ObjectExporter).
 
 ![Presentation](https://user-images.githubusercontent.com/13467759/175763360-6d714f96-8b90-48a9-bff0-8bceac4c2502.gif)
 
+## Choose your IDE
+
+| | Visual Studio | Visual Studio Code | JetBrains Rider |
+|---|---|---|---|
+| **Install** | [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper) | [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.object-dumper) | [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/30257-object-dumper) |
+| **Documentation** | [README](src/ObjectDumper/README.md) | [README](src/object-dumper-vscode/README.md) | [README](src/ObjectDumper.Rider/README.md) |
+| **IDE version** | 2019, 2022, 2026 | 1.73.0 or later | 2023.3 or later |
+| **Dump from** | Code and Immediate windows | Editor | Editor and Debug tool window |
+| **Output to** | New document, Output window, clipboard | New editor document | New tab, clipboard, Debug Console |
+| **Project languages** | C#, F#, Visual Basic | C#, F# | C#, F#, Visual Basic |
+| **.NET Framework debugging** | 4.5+ | Not supported | 4.5+ |
+| **.NET Core 2.0+ / .NET 5+** | Supported | Supported | Supported |
+
+Remote debugging is not currently supported in any of the IDEs.
+
 ## Features
 
-### Dump debugger objects in multiple formats
-
-- C# object initialization code
-- Visual Basic object initialization code
-- JSON
-- XML
-- YAML
-
-### Generate reusable code from runtime state
-
-C# and Visual Basic output is powered by [VarDump](https://github.com/ycherkes/VarDump). See the [VarDump documentation](https://github.com/ycherkes/VarDump#readme) for supported formatting and traversal options.
+- **Five output formats:** C# and Visual Basic object initialization code, JSON, XML, and YAML.
+- **Reusable code from runtime state:** C# and Visual Basic output is powered by [VarDump](https://github.com/ycherkes/VarDump).
+- **Configurable output:** serialization, traversal, and formatting options are available in each IDE's settings.
 
 Typical use cases include:
 
@@ -53,163 +42,26 @@ Typical use cases include:
 - generating C# or Visual Basic initialization code
 - exporting debugger state to JSON or YAML
 - inspecting large object graphs without manually expanding every debugger node
-- comparing two runtime objects by dumping them into separate documents and using Visual Studio's file comparison tools
+- comparing two runtime objects by dumping them into separate documents
 
-### Multiple output destinations
+## Quick start
 
-Use **Dump To** to choose where generated content is written:
+1. Install Object Dumper for [your IDE](#choose-your-ide).
+2. Start debugging your .NET application and stop at a breakpoint.
+3. Select an expression and right-click it.
+4. Open **Dump As** and choose a format.
 
-- **New Document**
-- **Output Window → Object Dumper**
-- **Clipboard**
-
-Serialization, traversal, formatting, and output behavior can be configured under **Tools → Options → Object Dumper**.
-
-## Installation
-
-Install Object Dumper from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper).
-
-After installation, restart Visual Studio if prompted.
-
-## Usage
-
-1. Start debugging your .NET application.
-2. Stop at a breakpoint.
-3. Select an expression in the **Code** window, or enter/select an expression in the **Immediate** window.
-4. Right-click and open **Dump As**.
-5. Choose C#, Visual Basic, JSON, XML, or YAML.
-6. The generated output is sent to the destination configured by **Dump To**.
-
-## Configuration
-
-Configure dump behavior under:
-
-**Tools → Options → Object Dumper**
-
-![Object Dumper options page](https://github.com/ycherkes/ObjectDumper/assets/13467759/a26e322f-cb29-4daa-a8d2-96f9df57af1b)
-
-### Common defaults
-
-| Option | Default |
-|---|---|
-| Max Depth | `25` |
-| Operation Timeout | `10 seconds` |
-| Dump To | `New Document` |
-
-C# and Visual Basic settings correspond to VarDump options. Refer to the [VarDump documentation](https://github.com/ycherkes/VarDump#readme) for their behavior.
-
-## Changelog
-
-See the [changelog](CHANGELOG.md) for release details and migration guidance.
-
-## IDE support
-
-| IDE | Documentation |
-|---|---|
-| Visual Studio | This page |
-| Visual Studio Code | [VS Code README](src/object-dumper-vscode/README.md) |
-| JetBrains Rider | [Rider README](src/ObjectDumper.Rider/README.md) |
-
-## Quick tip: compare two dumped objects
-
-Visual Studio can be used to compare two dumped object documents:
-
-1. Enable **Show Miscellaneous Files in Solution Explorer**.
-2. Dump both objects to separate documents.
-3. In Visual Studio 17.7 or later, select both files under **Miscellaneous Files**, right-click, and use the built-in comparison command.
-4. On older versions, install a diff extension such as [Heku.VsDiff](https://marketplace.visualstudio.com/items?itemName=Heku.VsDiff2022).
-
-![Show Miscellaneous Files](https://github.com/ycherkes/ObjectDumper/assets/13467759/2cd2d786-1e30-4425-83ab-664277068ad6)
-
-![Compare Selected Files](https://user-images.githubusercontent.com/13467759/173349566-518f89e1-9d21-4ab6-a4e1-da2dc86e3a78.png)
-
-## Requirements
-
-Supported Visual Studio versions: 2019, 2022, 2026
-
-Supported project languages:
-
-- C#
-- F#
-- Visual Basic
-
-Supported serializer targets include:
-
-- .NET Framework 4.5+
-- .NET Standard 2.0+
-- .NET Core 2.0+
-- .NET 5+
-
-Local debugging only.
-
-## Known limitations and troubleshooting
-
-### Optimized code / Release builds
-
-When debugging optimized code, external DLLs, or some NuGet package code, Visual Studio may report errors such as:
-
-```text
-Cannot evaluate expression because the code of the current method is optimized
-```
-
-or:
-
-```text
-error CS0103: The name 'YellowFlavor' does not exist in the current context
-```
-
-Use a Debug build when possible.
-
-Alternatively enable:
-
-**Tools → Options → Debugging → General → Suppress JIT optimization on module load**
-
-See the [Visual Studio documentation](https://learn.microsoft.com/en-us/visualstudio/debugger/jit-optimization-and-debugging?view=vs-2022#the-suppress-jit-optimization-on-module-load-managed-only-option).
-
-### Remote debugging
-
-Remote debugging is not currently supported.
-
-### Encoding issues
-
-If generated documents contain encoding-related issues, enable:
-
-**Tools → Options → Environment → Documents → Save documents as Unicode when data cannot be saved in codepage**
-
-### UWP applications
-
-UWP does not support `Assembly.LoadFrom`, which prevents Object Dumper from injecting the serializer assembly automatically.
-
-A workaround is to reference the .NET Standard 2.0 version of the [Serialization library](src/Serialization) directly and preload it:
-
-```csharp
-YellowFlavor.Serialization.ObjectSerializer.WarmUp();
-```
-
-See the [UWP sample](samples/uwp/TestUwp/App.xaml.cs).
-
-### IIS-hosted ASP.NET MVC
-
-When debugging an IIS-hosted ASP.NET MVC backend, the debugger process may require additional filesystem access.
-
-Grant **YourComputerName\IIS_IUSRS**:
-
-- **Read/Write** access to `%userprofile%\AppData\Local\Temp`
-- **Read** access to `%userprofile%\AppData\Local\Microsoft\VisualStudio`
-
-Otherwise Object Dumper may fail with `UnauthorizedAccessException`.
-
-See [issue #90](https://github.com/ycherkes/ObjectDumper/issues/90).
+See the README for your IDE for configuration, requirements, and troubleshooting.
 
 ## Architecture
 
-Object Dumper separates Visual Studio integration from its serializer layer:
+Each extension is a thin IDE-specific layer on top of a shared serializer:
 
-1. **Visual Studio extension layer:** Provides commands, menus, options, output destinations, and debugger integration.
+1. **IDE integration:** Provides commands, menus, options, and output destinations.
 
 2. **Debugger interaction:** Evaluates the selected expression and loads the appropriate serializer into the debuggee.
 
-3. **Shared serialization layer:** Uses framework-specific `YellowFlavor.Serialization.dll` assemblies.
+3. **Shared serialization layer:** Uses framework-specific `YellowFlavor.Serialization.dll` assemblies, built from [src/Serialization](src/Serialization).
 
 4. **Serialization libraries**
    - VarDump for C# and Visual Basic
@@ -218,11 +70,15 @@ Object Dumper separates Visual Studio integration from its serializer layer:
 
 5. **ILRepack:** Bundles serializer dependencies into merged assemblies to reduce dependency conflicts with the debuggee.
 
+## Changelog
+
+See the [changelog](CHANGELOG.md) for release details and migration guidance.
+
 ## Privacy
 
 **Object Dumper does not collect personal data.**
 
-Debugger interaction and serialization happen locally as part of your Visual Studio debugging session.
+Debugger interaction and serialization happen as part of your debugging session.
 
 ## Powered by
 
@@ -240,7 +96,7 @@ Contributions, bug reports, and feature requests are welcome.
 - [Star the repository](https://github.com/ycherkes/ObjectDumper)
 - [Open an issue](https://github.com/ycherkes/ObjectDumper/issues/new/choose)
 - [Submit a pull request](https://github.com/ycherkes/ObjectDumper/compare)
-- [Review the Visual Studio extension](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper&ssr=false#review-details)
+- Leave a review: [Visual Studio](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper&ssr=false#review-details), [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.object-dumper&ssr=false#review-details), [JetBrains Rider](https://plugins.jetbrains.com/plugin/30257-object-dumper)
 
 ## Support the project
 
@@ -248,6 +104,17 @@ If Object Dumper saves you time, you can support its continued development throu
 
 - [GitHub Sponsors](https://github.com/sponsors/ycherkes)
 - [PayPal](https://www.paypal.com/donate/?business=KXGF7CMW8Y8WJ&no_recurring=0&item_name=Help+Object+Dumper+become+better%21)
+
+## Terms of use[?](https://github.com/Tyrrrz/.github/blob/master/docs/why-so-political.md)
+
+By using this project or its source code, for any purpose and in any shape or form, you grant your **implicit agreement** to all the following statements:
+
+- You **condemn Russia and its military aggression against Ukraine**
+- You **recognize that Russia is an occupant that unlawfully invaded a sovereign state**
+- You **support Ukraine's territorial integrity, including its claims over temporarily occupied territories of Crimea and Donbas**
+- You **reject false narratives perpetuated by Russian state propaganda**
+
+To learn more about the war and how you can help, [click here](https://stand-with-ukraine.pp.ua). Glory to Ukraine! 🇺🇦
 
 ## License
 

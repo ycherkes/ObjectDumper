@@ -12,7 +12,7 @@ Instead of manually expanding a complex object graph and copying debugger values
 
 The extension also works in **GitHub Codespaces**.
 
-Object Dumper is also available for [Visual Studio](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper) and [JetBrains Rider](https://plugins.jetbrains.com/plugin/30257-object-dumper).
+Object Dumper is also available for [Visual Studio](https://marketplace.visualstudio.com/items?itemName=YevhenCherkes.YellowFlavorObjectDumper) and [JetBrains Rider](https://plugins.jetbrains.com/plugin/30257-object-dumper). See the [project page](https://github.com/ycherkes/ObjectDumper#choose-your-ide) for a comparison.
 
 Inspired by [ObjectExporter](https://github.com/OmarElabd/ObjectExporter).
 
@@ -95,23 +95,31 @@ or edit your `settings.json` directly.
 
 C# and Visual Basic settings use the `objectDumper.csharp.*` and `objectDumper.vb.*` namespaces. VS Code Settings shows their defaults and accepted values; refer to the [VarDump documentation](https://github.com/ycherkes/VarDump#readme) for serializer behavior.
 
-## Changelog
-
-See the [project changelog](https://github.com/ycherkes/ObjectDumper/blob/main/CHANGELOG.md) for release details and migration guidance.
-
-## Requirements and known restrictions
+## Requirements
 
 - Visual Studio Code `1.73.0` or later
-- C# and F# source projects are currently supported
-- local debugging only
-- .NET Standard 2.0+ and .NET Core 2.0+ debugging scenarios are supported
-- .NET Framework debugging is not currently supported
+- C# or F# project
 
-Object Dumper commands are exposed from the **editor context menu**, not from the Variables/Watch context menu.
+Supported serializer targets include:
+
+- .NET Standard 2.0+
+- .NET Core 2.0+
+- .NET 5+
+
+## Known limitations
+
+- Remote debugging is not currently supported.
+- .NET Framework debugging is not currently supported.
+- Visual Basic projects are not currently supported.
+- Object Dumper commands are exposed from the **editor context menu**, not from the Variables/Watch context menu.
 
 ## GitHub Codespaces
 
 Object Dumper can be used in GitHub Codespaces as long as the active debugging scenario satisfies the extension's supported .NET requirements.
+
+## Changelog
+
+See the [project changelog](https://github.com/ycherkes/ObjectDumper/blob/main/CHANGELOG.md) for release details and migration guidance.
 
 ## Privacy
 
@@ -146,4 +154,4 @@ If Object Dumper saves you time, you can support its continued development throu
 
 ## License
 
-Object Dumper is licensed under the [MIT License](../../LICENSE.txt).
+Object Dumper is licensed under the [MIT License](https://github.com/ycherkes/ObjectDumper/blob/main/LICENSE.txt).
