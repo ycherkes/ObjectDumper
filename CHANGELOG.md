@@ -6,13 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 2026-08-20
+
 ### Package versions
 
 | Host | Version |
 |---|---|
 | Visual Studio | `0.0.0.104` |
 | Visual Studio Code | `0.0.33` |
-| JetBrains Rider | `0.0.3` |
+| JetBrains Rider | `0.0.4` |
 
 ### Changed
 
@@ -28,6 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Improved default-value and readonly-property handling.
 - Improved circular-reference detection for objects, collections, and dictionaries without treating shared sibling references as cycles.
 - Reduced allocations while writing collections and traversing object graphs.
+
+### Fixed
+
+- Replaced an internal IntelliJ Platform API call reported by the JetBrains plugin verifier (Rider).
 
 ### Migration notes
 
